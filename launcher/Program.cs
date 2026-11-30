@@ -84,6 +84,7 @@ namespace ProSpi3Launcher
                         english_archive_sha256 = ReleaseFiles.HashFile(Path.Combine(english, "cdvdroot", "baseball.fbd"), delegate { return false; }), game_launched = false }));
                     return 0;
                 }
+                if (args.Length > 0 && (args[0] == "--prepare" || args[0] == "--play")) return Headless(args);
                 Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
                 if (args.Length == 2 && args[0] == "--preview")
                 {
@@ -113,6 +114,53 @@ namespace ProSpi3Launcher
                 return 1;
             }
         }
+        // Windowless modes for launchers and scripts:
+        //   --prepare --game=FOLDER   checks the game folder and builds the English files, printing
+        //                             "progress <0..1> <text>" lines.
+        //   --play --game=FOLDER [--language=English|Japanese] [--resolution=720p|1080p|1440p|2160p] [--scale=1|2|3]
+        //                             starts the game, waits for it and exits with its exit code.
+        static int Headless(string[] args)
+        {
+            var settings = new Settings();
+            foreach (var arg in args)
+            {
+                if (arg.StartsWith("--game=")) settings.GameFolder = arg.Substring(7);
+                else if (arg.StartsWith("--language=")) settings.Language = arg.Substring(11);
+                else if (arg.StartsWith("--resolution=")) settings.Resolution = arg.Substring(13);
+                else if (arg.StartsWith("--scale="))
+                {
+                    int value; if (!int.TryParse(arg.Substring(8), out value)) return Fail(2, "Use --scale=1, 2 or 3.");
+                    settings.RenderScale = value;
+                }
+                else if (arg != args[0]) return Fail(2, "Unknown option: " + arg);
+            }
+            if (String.IsNullOrWhiteSpace(settings.GameFolder)) return Fail(2, "Pass --game=<your extracted game folder>.");
+            try
+            {
+                Func<bool> never = delegate { return false; };
+                Action<int, string> report = delegate(int value, string text)
+                { Console.WriteLine("progress " + (value / 100.0).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " " + text); };
+                report(0, "Checking your game files...");
+                settings.GameFolder = ReleaseFiles.ValidateGame(settings.GameFolder, never);
+                if (args[0] == "--prepare")
+                {
+                    ReleaseFiles.PrepareEnglish(settings.GameFolder, report, never);
+                    report(100, "Ready to play");
+                    return 0;
+                }
+                if (Process.GetProcessesByName("prospi3").Length != 0) return Fail(3, "The game is already running. Close it before starting another session.");
+                var folder = settings.Language == "English" ? ReleaseFiles.PrepareEnglish(settings.GameFolder, report, never) : settings.GameFolder;
+                var plan = ReleaseFiles.MakePlan(settings, folder);
+                ReleaseFiles.Log("Starting " + settings.Language + ", " + settings.Resolution + ", rendering scale " + settings.RenderScale);
+                using (var game = ReleaseFiles.StartGame(plan)) { game.WaitForExit(); return game.ExitCode; }
+            }
+            catch (Exception error)
+            {
+                ReleaseFiles.Log(error.ToString());
+                return Fail(1, error.Message);
+            }
+        }
+        static int Fail(int code, string message) { Console.Error.WriteLine(message); return code; }
         static void PreparePreview(Control control)
         {
             var handle = control.Handle;

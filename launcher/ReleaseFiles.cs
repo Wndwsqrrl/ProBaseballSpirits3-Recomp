@@ -35,7 +35,9 @@ namespace ProSpi3Launcher
     {
         public const string ExpectedXex = "903e2e94188da3525c9ca39b9f8d9f27c3f6beee25b93a48c90921cda3d8cdc0";
         public static readonly string Root = AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
-        public static readonly string Local = Path.Combine(Root, "local");
+        // Started by RecompLauncher, everything the launcher and the game write goes in its data folder.
+        public static readonly string Local = !String.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("RECOMPLAUNCHER_DATA"))
+            ? System.Environment.GetEnvironmentVariable("RECOMPLAUNCHER_DATA") : Path.Combine(Root, "local");
         public static readonly JavaScriptSerializer Json = new JavaScriptSerializer();
         public static void Log(string message)
         {
