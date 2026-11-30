@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.0-preview.2
+
+RecompLauncher support. The game, the English patch and the save format are unchanged from preview.1.
+
+- `recomplauncher.json` at the top of the ZIP: [RecompLauncher](https://recomplauncher.com) checks your game folder, builds the English files and starts the game, with Language, Resolution and Rendering scale on its game page.
+- New windowless launcher modes, used by RecompLauncher and available to scripts: `--prepare --game=FOLDER` and `--play --game=FOLDER`.
+- Started by RecompLauncher, settings, saves, caches and the English files go in its data folder instead of `local/`. Run on its own, the launcher works exactly as before.
+
 ## v0.1.0-preview.1 — release draft
 
 First Windows preview of Pro Yakyuu Spirits 3 Recomp.

@@ -9,7 +9,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("ProSpi3 Launcher")]
 [assembly: AssemblyProduct("Pro Yakyuu Spirits 3 Recomp")]
 [assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.1")]
+[assembly: AssemblyFileVersion("0.1.0.2")]
 [assembly: AssemblyCopyright("Copyright 2026 Wndwsqrrl")]
 
 namespace ProSpi3Launcher
