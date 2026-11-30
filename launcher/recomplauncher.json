@@ -1,0 +1,61 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Pro Yakyuu Spirits 3 Recomp",
+  "repo": "Wndwsqrrl/ProBaseballSpirits3-Recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your extracted Pro Yakyuu Spirits 3 folder (Japanese Xbox 360 release), the one with default.xex and cdvdroot.",
+      "formats": [{ "type": "folder" }],
+      "check": { "ids": ["4B4E07D4"] }
+    }
+  ],
+  "prepare": {
+    "program": ["ProSpi3 Launcher.exe"],
+    "args": ["--prepare", "--game={input:game}"],
+    "label": "English menus and text, made from your copy"
+  },
+  "start": {
+    "program": ["ProSpi3 Launcher.exe"],
+    "args": ["--play", "--game={input:game}"]
+  },
+  "saves": ["{data}/userdata"],
+  "folders": {
+    "saves": [{ "path": "{data}/userdata" }],
+    "logs": [{ "path": "{install}/bin/logs" }]
+  },
+  "settings": [
+    {
+      "id": "language", "label": "Language", "in": "args",
+      "help": "English menus and text, or the original Japanese. Each language keeps its own saves.",
+      "choices": [
+        { "label": "English", "args": [] },
+        { "label": "Japanese", "args": ["--language=Japanese"] }
+      ]
+    },
+    {
+      "id": "resolution", "label": "Resolution", "in": "args",
+      "help": "The size of the picture on your screen. 720p is the console's own.",
+      "choices": [
+        { "label": "720p", "args": [] },
+        { "label": "1080p", "args": ["--resolution=1080p"] },
+        { "label": "1440p", "args": ["--resolution=1440p"] },
+        { "label": "2160p", "args": ["--resolution=2160p"] }
+      ]
+    },
+    {
+      "id": "scale", "label": "Rendering scale", "in": "args", "advanced": true,
+      "help": "Draws the game at a higher internal resolution. Above native is experimental.",
+      "choices": [
+        { "label": "Native", "args": [] },
+        { "label": "2x", "args": ["--scale=2"] },
+        { "label": "3x", "args": ["--scale=3"] }
+      ]
+    }
+  ],
+  "actions": [
+    { "id": "saves", "label": "Saves", "help": "Your saves, one folder for each language.", "open": "saves" },
+    { "id": "logs", "label": "Logs", "help": "The game's log of each session, for bug reports.", "open": "logs" }
+  ]
+}

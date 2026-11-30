@@ -22,6 +22,8 @@ The launcher has background checks that do not launch the game:
 - `--check-install ORIGINAL_GAME_FOLDER REPORT`: validate the supported executable, prepare English files and check cache reuse.
 - `--preview IMAGE`: render the launcher without showing its window.
 
+[RecompLauncher](https://recomplauncher.com) runs the launcher without its window, as set out in `launcher/recomplauncher.json` (packaged at the top of the ZIP): `--prepare --game=FOLDER` builds the English files with `progress` lines, and `--play --game=FOLDER [--language=Japanese] [--resolution=1080p] [--scale=2]` starts the game and waits for it. When `RECOMPLAUNCHER_DATA` is set, it replaces `local/` for settings, saves, caches and the English files.
+
 Use a synthetic fixture for cancellation and malformed-input checks. Verify that the original game files remain unchanged. Live launcher-to-game behavior and gameplay still need their own checks; these background checks do not replace them.
 
 ## Package

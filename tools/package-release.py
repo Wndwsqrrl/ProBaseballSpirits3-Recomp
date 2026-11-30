@@ -33,6 +33,7 @@ def main():
     for name in ['README.md', 'CHANGELOG.md', 'NOTICES.md', 'LICENSE']:
         files[name] = root / name
     files['README.md'] = root / 'docs/release-README.md'
+    files['recomplauncher.json'] = root / 'launcher/recomplauncher.json'
     for name in ['getting-started.md', 'known-issues.md', 'screenshots.md']:
         files['docs/' + name] = root / 'docs' / name
     files['docs/images/launcher.png'] = root / 'docs/images/launcher.png'
