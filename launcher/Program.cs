@@ -144,7 +144,14 @@ namespace ProSpi3Launcher
                 settings.GameFolder = ReleaseFiles.ValidateGame(settings.GameFolder, never);
                 if (args[0] == "--prepare")
                 {
-                    ReleaseFiles.PrepareEnglish(settings.GameFolder, report, never);
+                    // Marks a finished setup (listed as prepare.done in recomplauncher.json); removed
+                    // first so a setup that stops part way never looks finished.
+                    var prepared = Path.Combine(ReleaseFiles.Local, "prepared.json");
+                    if (File.Exists(prepared)) File.Delete(prepared);
+                    var english = ReleaseFiles.PrepareEnglish(settings.GameFolder, report, never);
+                    Directory.CreateDirectory(ReleaseFiles.Local);
+                    File.WriteAllText(prepared, ReleaseFiles.Json.Serialize(
+                        new System.Collections.Generic.Dictionary<string, string> { { "game", settings.GameFolder }, { "english", english } }));
                     report(100, "Ready to play");
                     return 0;
                 }
