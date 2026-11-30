@@ -14,7 +14,8 @@
   "prepare": {
     "program": ["ProSpi3 Launcher.exe"],
     "args": ["--prepare", "--game={input:game}"],
-    "label": "English menus and text, made from your copy"
+    "label": "English menus and text, made from your copy",
+    "done": ["{data}/prepared.json"]
   },
   "start": {
     "program": ["ProSpi3 Launcher.exe"],
