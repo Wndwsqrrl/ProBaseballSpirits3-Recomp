@@ -8,6 +8,7 @@ This is a playable preview. The latest user test reports good gameplay performan
 - Rare events, generated reports and unvisited branches can expose additional strings.
 - Offline string and asset checks do not prove that every line fits its actual screen.
 - Some generated player-name readings remain provisional.
+- The live scoreboard still uses Japanese symbols for some teams.
 - The original Japanese stadium signs, sponsor ads, ballpark artwork, logos and credits are intentionally preserved.
 
 All 940 populated fields in the known Pennant event resource have English and a source/context review. That resource is only part of the game and does not establish whole-game completion.

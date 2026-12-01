@@ -6,6 +6,20 @@
 # The early return at 0x822875DC is shared by the second condition at
 # 0x822875EC. Keep both paths in one leaf function, ending before 0x82287658.
 "0x822875D0" = { size = 0x88 }
+# The dispatcher at 0x82284D08 calls this leaf through its table on the stack.
+# It has no .pdata entry. Both returns belong to the same function.
+"0x82285000" = { size = 0x194 }
+# The dispatcher at 0x822C2670 builds and shuffles a 17-entry callback
+# table. This leaf is stored at r1+0x68 and called indirectly at 0x822C27C4.
+"0x822C2A88" = { size = 0x4C }
+# The dispatcher at 0x824971F4 calls through the table at 0x827E7F48.
+# Ten slots point to this wrapper, which tail-calls 0x82516398.
+"0x82511A80" = { size = 0x3C }
+# The initializer at 0x82662408 stores this reset callback at object+0x10.
+"0x826623F0" = { size = 0x18 }
+# This wrapper is referenced at 0x8202A004. It either tail-calls
+# 0x826A8B00 or returns an invalid-argument result.
+"0x826A8B88" = { size = 0x1C }
 # Adjacent functions have distinct .pdata entries. Automatic merging dropped
 # the continuation after 0x82561248 and emitted a goto without its label.
 # Sizes match the packed .pdata lengths and the observed epilogues.
@@ -44,6 +58,20 @@
 "0x826A5C20" = { size = 0x8 }
 "0x826A5C30" = { size = 0x8 }
 "0x826A5C40" = { size = 0x8 }
+
+# 34 byte offsets at 0x82059F08, relative to 0x82285034 in words.
+[[switch_tables]]
+address = 0x82285030
+register = 11
+labels = [
+    0x822850F0, 0x82285130, 0x82285110, 0x82285034, 0x8228518C,
+    0x82285054, 0x822850A0, 0x822850D8, 0x822850C0, 0x822850F0,
+    0x82285130, 0x82285110, 0x82285034, 0x82285054, 0x822850A0,
+    0x822850D8, 0x822850C0, 0x82285074, 0x822850F0, 0x82285130,
+    0x82285110, 0x82285034, 0x82285054, 0x822850A0, 0x822850D8,
+    0x822850C0, 0x822850F0, 0x82285130, 0x82285110, 0x82285034,
+    0x82285054, 0x822850A0, 0x822850D8, 0x822850C0,
+]
 
 # The byte-offset switch table at 0x82059928 has 25 entries, followed by
 # alignment zeros and a different table. Automatic discovery consumed that

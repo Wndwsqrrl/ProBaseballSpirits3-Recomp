@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.0-preview.3
+
+- Register the missing gameplay callback behind a reported match crash and four additional callbacks found in the executable.
+- Shorten the pitching prompts and the lineup editor's Pitchers tab. Reflow the English control preset descriptions to fit their panels.
+- Open the game log folder from the standalone launcher and print the release version in each new game log.
+- Clear a previous RecompLauncher setup marker before checking the game folder again.
+
 ## v0.1.0-preview.2
 
 RecompLauncher support. The game, the English patch and the save format are unchanged from preview.1.

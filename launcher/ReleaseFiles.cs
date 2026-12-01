@@ -35,7 +35,7 @@ namespace ProSpi3Launcher
     {
         public const string ExpectedXex = "903e2e94188da3525c9ca39b9f8d9f27c3f6beee25b93a48c90921cda3d8cdc0";
         public static readonly string Root = AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
-        // Started by RecompLauncher, everything the launcher and the game write goes in its data folder.
+        // RecompLauncher supplies a separate folder for settings, saves, caches and English assets.
         public static readonly string Local = !String.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("RECOMPLAUNCHER_DATA"))
             ? System.Environment.GetEnvironmentVariable("RECOMPLAUNCHER_DATA") : Path.Combine(Root, "local");
         public static readonly JavaScriptSerializer Json = new JavaScriptSerializer();
@@ -256,13 +256,23 @@ namespace ProSpi3Launcher
             }
             return result.Append('\\', slashes * 2).Append('"').ToString();
         }
+        private static string GameExecutable()
+        {
+            var exe = Path.Combine(Root, "bin", "prospi3.exe");
+            if (File.Exists(exe)) return exe;
+            return Path.Combine(Root, "prospi3-recomp", "out", "build", "win-amd64-release", "prospi3.exe");
+        }
+        public static string LogsFolder(bool setupFailed)
+        {
+            var gameLogs = Path.Combine(Path.GetDirectoryName(GameExecutable()), "logs");
+            return !setupFailed && Directory.Exists(gameLogs) ? gameLogs : Local;
+        }
         public static LaunchPlan MakePlan(Settings settings, string gameFolder)
         {
             if (settings.Language != "English" && settings.Language != "Japanese") throw new ArgumentException("Choose English or Japanese.");
             if (Array.IndexOf(new[] { "720p", "1080p", "1440p", "2160p" }, settings.Resolution) < 0 || settings.RenderScale < 1 || settings.RenderScale > 3)
                 throw new ArgumentException("Choose a supported graphics setting.");
-            var exe = Path.Combine(Root, "bin", "prospi3.exe");
-            if (!File.Exists(exe)) exe = Path.Combine(Root, "prospi3-recomp", "out", "build", "win-amd64-release", "prospi3.exe");
+            var exe = GameExecutable();
             if (!File.Exists(exe)) throw new FileNotFoundException("The game executable is missing. Extract the complete preview package.");
             var language = settings.Language.ToLowerInvariant(); var userdata = Path.Combine(Local, "userdata", language); var cache = Path.Combine(Local, "cache", language);
             Directory.CreateDirectory(userdata); Directory.CreateDirectory(cache);

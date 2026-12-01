@@ -40,7 +40,7 @@
   "0x8205F920": "Charge",
   "0x8205F928": "Bunt",
   "0x8205F930": "Double Play",
-  "0x8205F93C": "Normal Alignment",
+  "0x8205F93C": "Normal",
   "0x8205F964": "Ignore Runners",
   "0x8205FB28": "Each pitch has its own Control rating.<BR>Low Control makes Direct Pitching's release<BR>timing harder to judge. A Best Pitch still<BR>improves accuracy, even with low Control.",
   "0x8205FBE8": "Each pitch has its own Pitch Power rating.<BR>Higher ratings make breaking pitches break<BR>later, closer to the batter. They also make<BR>the Pitch Marker smaller and help fastballs<BR>retain more speed.",
@@ -250,7 +250,7 @@
   "0x82068348": "Make Contact",
   "0x82068350": "Take Pitch",
   "0x82068414": "Connect a controller and press A.",
-  "0x8206856C": "Location",
+  "0x8206856C": "Aim",
   "0x82068574": "Aim",
   "0x8206857C": "Return to Base",
   "0x8206A174": "Cancel All",
@@ -2145,5 +2145,7 @@
   "0x820A2810": "Custom Player 1",
   "0x8207F210": "Game Settings<RIGHT><+>Select <○>Confirm <×>Back",
   "0x82085C60": "Ranked Match Lobby<RIGHT> <+>Select <□>Search Again <○>Confirm <×>Back ",
-  "0x8209F10C": "Preseason Results<RIGHT><○>Confirm"
+  "0x8209F10C": "Preseason Results<RIGHT><○>Confirm",
+  "0x82063280": "Pitch",
+  "0x82068564": "Type"
 }

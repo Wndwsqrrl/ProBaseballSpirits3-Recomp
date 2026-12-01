@@ -5,6 +5,7 @@
 #pragma once
 
 #include <rex/rex_app.h>
+#include <rex/logging.h>
 #include "english_patch.h"
 #include "text_localization.h"
 #include "keyboard_taps.h"
@@ -32,7 +33,10 @@ class Prospi3App : public rex::ReXApp {
     InitializeTextLocalization(*runtime());
     ApplyEnglishPatch(*runtime());
   }
-  void OnPostInitLogging() override { InstallPortDiagnostics(); }
+  void OnPostInitLogging() override {
+    REXLOG_INFO("Pro Yakyuu Spirits 3 Recomp v0.1.0-preview.3");
+    InstallPortDiagnostics();
+  }
   void OnPostSetup() override { InstallKeyboardTapSupport(window()); }
   void OnShutdown() override { WritePerformanceReport(); RemoveKeyboardTapSupport(window()); }
 

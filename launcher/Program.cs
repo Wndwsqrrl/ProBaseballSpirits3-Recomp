@@ -9,7 +9,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("ProSpi3 Launcher")]
 [assembly: AssemblyProduct("Pro Yakyuu Spirits 3 Recomp")]
 [assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.2")]
+[assembly: AssemblyFileVersion("0.1.0.3")]
 [assembly: AssemblyCopyright("Copyright 2026 Wndwsqrrl")]
 
 namespace ProSpi3Launcher
@@ -140,14 +140,12 @@ namespace ProSpi3Launcher
                 Func<bool> never = delegate { return false; };
                 Action<int, string> report = delegate(int value, string text)
                 { Console.WriteLine("progress " + (value / 100.0).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " " + text); };
+                var prepared = Path.Combine(ReleaseFiles.Local, "prepared.json");
+                if (args[0] == "--prepare" && File.Exists(prepared)) File.Delete(prepared);
                 report(0, "Checking your game files...");
                 settings.GameFolder = ReleaseFiles.ValidateGame(settings.GameFolder, never);
                 if (args[0] == "--prepare")
                 {
-                    // Marks a finished setup (listed as prepare.done in recomplauncher.json); removed
-                    // first so a setup that stops part way never looks finished.
-                    var prepared = Path.Combine(ReleaseFiles.Local, "prepared.json");
-                    if (File.Exists(prepared)) File.Delete(prepared);
                     var english = ReleaseFiles.PrepareEnglish(settings.GameFolder, report, never);
                     Directory.CreateDirectory(ReleaseFiles.Local);
                     File.WriteAllText(prepared, ReleaseFiles.Json.Serialize(
@@ -213,7 +211,7 @@ namespace ProSpi3Launcher
         readonly Label status = new Label(); readonly ProgressBar progress = new ProgressBar();
         readonly LinkLabel runtimeHelp = new LinkLabel();
         readonly BackgroundWorker worker = new BackgroundWorker(); readonly Timer timer = new Timer();
-        Process game; bool closeAfterWork;
+        Process game; bool closeAfterWork, setupFailed;
 
         public LauncherForm()
         {
@@ -229,7 +227,11 @@ namespace ProSpi3Launcher
             cancel.Text = "Cancel setup"; cancel.Size = new Size(125, 44); cancel.Margin = new Padding(0, 0, 10, 0);
             cancel.Visible = false; cancel.Click += delegate { worker.CancelAsync(); status.Text = "Stopping setup..."; };
             logs.Text = "Open logs"; logs.Size = new Size(110, 38); logs.Location = new Point(26, 19);
-            logs.Click += delegate { Directory.CreateDirectory(ReleaseFiles.Local); Process.Start(new ProcessStartInfo(ReleaseFiles.Local) { UseShellExecute = true }); };
+            logs.Click += delegate {
+                var folder = ReleaseFiles.LogsFolder(setupFailed);
+                Directory.CreateDirectory(folder);
+                Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true });
+            };
             var actions = new FlowLayoutPanel { Dock = DockStyle.Right, Width = 290, FlowDirection = FlowDirection.RightToLeft, WrapContents = false, Margin = new Padding(0) };
             actions.Controls.AddRange(new Control[] { play, cancel }); footer.Controls.Add(actions); footer.Controls.Add(logs);
             runtimeHelp.Text = "Install required runtime"; runtimeHelp.AutoSize = true; runtimeHelp.Location = new Point(150, 30); runtimeHelp.Visible = false;
@@ -310,9 +312,9 @@ namespace ProSpi3Launcher
             cancel.Visible = false;
             if (closeAfterWork) { Close(); return; }
             if (e.Cancelled) { SetBusy(false); progress.Value = 0; status.Text = "Setup cancelled. Original files are unchanged."; return; }
-            if (e.Error != null) { ReleaseFiles.Log(e.Error.ToString()); SetBusy(false); progress.Value = 0; status.Text = e.Error.Message; return; }
-            try { game = ReleaseFiles.StartGame((LaunchPlan)e.Result); progress.Value = 100; status.Text = "Game is running. Close it to change language or settings."; timer.Start(); }
-            catch (Exception error) { ReleaseFiles.Log(error.ToString()); SetBusy(false); status.Text = error.Message; runtimeHelp.Visible = error is MissingRuntimeException; }
+            if (e.Error != null) { setupFailed = true; ReleaseFiles.Log(e.Error.ToString()); SetBusy(false); progress.Value = 0; status.Text = e.Error.Message; return; }
+            try { game = ReleaseFiles.StartGame((LaunchPlan)e.Result); setupFailed = false; progress.Value = 100; status.Text = "Game is running. Close it to change language or settings."; timer.Start(); }
+            catch (Exception error) { setupFailed = true; ReleaseFiles.Log(error.ToString()); SetBusy(false); status.Text = error.Message; runtimeHelp.Visible = error is MissingRuntimeException; }
         }
     }
 }

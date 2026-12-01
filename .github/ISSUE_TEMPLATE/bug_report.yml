@@ -7,7 +7,7 @@ body:
     id: version
     attributes:
       label: Release version
-      placeholder: v0.1.0-preview.1
+      placeholder: v0.1.0-preview.3
     validations:
       required: true
   - type: dropdown
@@ -23,7 +23,7 @@ body:
     id: reproduce
     attributes:
       label: What happened, and how can it be reproduced?
-      description: Include the mode, teams and steps leading to the problem.
+      description: Include the mode, teams and steps leading to the problem. For a crash in a game, add the inning and the last play or menu action you remember.
     validations:
       required: true
   - type: textarea

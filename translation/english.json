@@ -10,7 +10,6 @@
   {"address": "0x82063260", "source": "打撃設定", "english": "Batting"},
   {"address": "0x8206326C", "source": "投球設定", "english": "Pitching"},
   {"address": "0x82063278", "source": "打撃", "english": "Bat"},
-  {"address": "0x82063280", "source": "投球", "english": "Pit"},
   {"address": "0x82063288", "source": "フィールドプレイ", "english": "Fielding"},
   {"address": "0x8206329C", "source": "スピリッツモード", "english": "Spirits mode"},
   {"address": "0x820632B0", "source": "ホームラン競争モード", "english": "Home Run Derby"},

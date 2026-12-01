@@ -346,7 +346,7 @@
     "address": "0x8205F93C",
     "source_size": 6,
     "source_hash": "92718F9898E44910",
-    "english": "Normal Alignment",
+    "english": "Normal",
     "status": "reviewed"
   },
   {
@@ -1627,7 +1627,7 @@
     "address": "0x82063280",
     "source_size": 4,
     "source_hash": "7113CE3B022E09E4",
-    "english": "Pit",
+    "english": "Pitch",
     "status": "reviewed"
   },
   {
@@ -5204,14 +5204,14 @@
     "address": "0x82068564",
     "source_size": 4,
     "source_hash": "BF094CF3638BA16C",
-    "english": "Pitch Type",
+    "english": "Type",
     "status": "reviewed"
   },
   {
     "address": "0x8206856C",
     "source_size": 6,
     "source_hash": "5E6F75225EAEF43B",
-    "english": "Location",
+    "english": "Aim",
     "status": "reviewed"
   },
   {
@@ -15760,7 +15760,7 @@
     "address": "0x820810AC",
     "source_size": 8,
     "source_hash": "F4FF715926983C2A",
-    "english": "Register Pitchers",
+    "english": "Pitchers",
     "status": "reviewed"
   },
   {
@@ -16026,49 +16026,49 @@
     "address": "0x82082A30",
     "source_size": 106,
     "source_hash": "3CD4AAC5A324054F",
-    "english": "Customize every detail.<BR>Choose controls, camera views, pitch speed,<BR>CPU difficulty, and more.",
+    "english": "Fine-tune your settings.<BR>Change controls, cameras, pitch<BR>speed, CPU difficulty and more.",
     "status": "reviewed"
   },
   {
     "address": "0x82082AA0",
     "source_size": 150,
     "source_hash": "D0A4FCC608E6D4A4",
-    "english": "For confident players.<BR>Most controls are manual.<BR>Pitch speed is fast, and the CPU is strong.",
+    "english": "For experienced players.<BR>Most controls are manual.<BR>Pitches are fast and the CPU<BR>opponent is tough.",
     "status": "reviewed"
   },
   {
     "address": "0x82082B38",
     "source_size": 102,
     "source_hash": "9EE058257F0D5D05",
-    "english": "For players familiar with Power Pros.<BR>Uses settings as close to that series as possible.",
+    "english": "For fans of Power Pros.<BR>The settings are designed to feel<BR>like that series.",
     "status": "reviewed"
   },
   {
     "address": "0x82082BA0",
     "source_size": 182,
     "source_hash": "086619F135ECFAF3",
-    "english": "Enjoy the full Pro Spirits experience.<BR>Control your pitches and square up the ball<BR>with the center of the batting cursor.<BR>You control fielding yourself, too.",
+    "english": "Play with classic ProSpi controls.<BR>Aim your pitches and hit with the<BR>center of the batting cursor.<BR>Fielding is manual, too.",
     "status": "reviewed"
   },
   {
     "address": "0x82082C58",
     "source_size": 220,
     "source_hash": "FF8D29D1E36ABA61",
-    "english": "Simple controls with the thrill of realistic speed.<BR>Pitches travel almost as fast as in real life,<BR>but batting only requires a well-timed button press.",
+    "english": "Simple controls, realistic speed.<BR>Pitches come in at near real-life<BR>speeds. Time your button press<BR>to hit.",
     "status": "reviewed"
   },
   {
     "address": "0x82082D38",
     "source_size": 176,
     "source_hash": "CE7367F00CC5AD29",
-    "english": "Easy controls for beginners.<BR>Batting: just time your button press.<BR>Pitching: choose the pitch type and location.<BR>Fielding: automatic until the catch;<BR>you control the throw.",
+    "english": "Easy controls for beginners.<BR>Batting: Time your swing.<BR>Pitching: Pick a pitch and aim.<BR>Fielding: Auto until the catch.<BR>You control the throw.",
     "status": "reviewed"
   },
   {
     "address": "0x82082DF0",
     "source_size": 166,
     "source_hash": "E4A720FEF1517929",
-    "english": "Use My Settings saved in Utility mode.<BR>If you have no saved settings, choose a preset<BR>from the menu on the left.<BR>Choose Customize to adjust individual options.",
+    "english": "Use My Settings saved in Utility.<BR>If you have no saved settings,<BR>pick a preset from the left menu.<BR>Use Customize to adjust options.",
     "status": "reviewed"
   },
   {
@@ -42118,7 +42118,7 @@
     "address": "0x00000000",
     "source_size": 12,
     "source_hash": "C9CA54FAA1DED0FA",
-    "english": "Normal Alignment",
+    "english": "Normal",
     "status": "reviewed"
   },
   {

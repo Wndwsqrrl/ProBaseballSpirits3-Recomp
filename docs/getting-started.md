@@ -38,7 +38,9 @@ These shortcuts do not replace a controller for every analog gameplay action.
 
 ## Saves and logs
 
-The launcher stores settings, generated English files, saves, logs and caches under `local/` beside the launcher. English and Japanese use separate user-data folders. Back up your saves before moving between releases.
+The standalone launcher stores settings, generated English files, saves and caches under `local/`. English and Japanese use separate save folders. RecompLauncher keeps these files in its own data folder.
+
+Use **Open logs** in the standalone launcher or **Logs** in RecompLauncher to find the game's session logs in `bin/logs/`. If setup fails in the standalone launcher, **Open logs** opens `local/` for `launcher.log`.
 
 Existing development saves are not moved automatically. Keep the old `local/userdata` directory if you have used the source checkout before.
 
